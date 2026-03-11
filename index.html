@@ -1,0 +1,493 @@
+
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+
+<meta charset="UTF-8">
+<title>Nosso Mundo</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
+
+<style>
+
+body{
+margin:0;
+font-family:'Press Start 2P', cursive;
+color:white;
+background:black;
+overflow-x:hidden;
+}
+
+/* estrelas */
+
+.star{
+position:fixed;
+width:3px;
+height:3px;
+background:white;
+animation:piscar 2s infinite alternate;
+}
+
+@keyframes piscar{
+from{opacity:0.2}
+to{opacity:1}
+}
+
+/* estrela cadente */
+
+.shooting{
+position:fixed;
+width:2px;
+height:80px;
+background:linear-gradient(white,transparent);
+transform:rotate(45deg);
+animation:shoot 2s linear;
+}
+
+@keyframes shoot{
+0%{
+top:-100px;
+left:-100px;
+opacity:1;
+}
+100%{
+top:100vh;
+left:100vw;
+opacity:0;
+}
+}
+
+/* tela inicial */
+
+#entrada{
+height:100vh;
+display:flex;
+flex-direction:column;
+justify-content:center;
+align-items:center;
+
+background-image:url("fundo.webp");
+background-size:cover;
+background-position:center;
+
+text-align:center;
+}
+
+h1{
+font-size:28px;
+text-shadow:4px 4px black;
+}
+
+button{
+margin-top:50px;
+font-family:'Press Start 2P', cursive;
+padding:20px 40px;
+background:#6c5cff;
+color:white;
+border:none;
+box-shadow:5px 5px black;
+cursor:pointer;
+transition:0.2s;
+}
+
+button:hover{
+transform:translateY(-4px);
+}
+
+/* menu */
+
+#menu{
+display:none;
+min-height:100vh;
+background:linear-gradient(180deg,#14143d,#000);
+justify-content:center;
+align-items:center;
+}
+
+.grid{
+display:grid;
+grid-template-columns:repeat(4,200px);
+gap:40px;
+text-align:center;
+}
+
+.item{
+cursor:pointer;
+transition:0.2s;
+}
+
+.item:hover{
+transform:scale(1.1);
+}
+
+.icone{
+font-size:80px;
+display:block;
+margin-bottom:20px;
+}
+
+/* paginas */
+
+.pagina{
+display:none;
+padding:60px;
+text-align:center;
+animation:fade 0.6s;
+}
+
+@keyframes fade{
+from{opacity:0}
+to{opacity:1}
+}
+
+/* fotos estilo polaroid */
+
+.fotos{
+display:grid;
+grid-template-columns:repeat(3,250px);
+gap:30px;
+justify-content:center;
+}
+
+.polaroid{
+background:white;
+padding-top:10px;
+padding-left:10px;
+padding-right:10px;
+padding-bottom:30px;
+
+border-radius:4px;
+
+box-shadow:0 10px 20px rgba(0,0,0,0.5);
+transform:rotate(-2deg);
+transition:0.3s;
+}
+
+.polaroid img{
+width:100%;
+height:300px;
+object-fit:cover;
+display: block;
+}
+
+.polaroid:hover{
+transform:scale(1.08) rotate(0deg);
+}
+
+/* contador */
+
+#contador{
+font-size:24px;
+margin-top:40px;
+}
+
+/* mensagem */
+
+.texto{
+max-width:800px;
+margin:auto;
+line-height:1.8;
+font-size:16px;
+}
+
+/* spotify */
+
+.spotify{
+max-width:600px;
+margin:auto;
+margin-top:40px;
+}
+
+/* botão voltar */
+
+.voltar{
+margin-top:50px;
+}
+
+/* corações */
+
+.coracao{
+position:fixed;
+color:pink;
+font-size:20px;
+animation:subir 6s linear infinite;
+}
+
+@keyframes subir{
+0%{
+transform:translateY(100vh);
+opacity:1;
+}
+100%{
+transform:translateY(-10vh);
+opacity:0;
+}
+}
+
+</style>
+
+</head>
+
+<body>
+
+<script>
+
+/* estrelas */
+
+for(let i=0;i<120;i++){
+
+let star=document.createElement("div")
+star.className="star"
+
+star.style.left=Math.random()*100+"vw"
+star.style.top=Math.random()*100+"vh"
+
+star.style.animationDuration=(Math.random()*3+1)+"s"
+
+document.body.appendChild(star)
+
+}
+
+/* estrela cadente */
+
+setInterval(()=>{
+
+let s=document.createElement("div")
+s.className="shooting"
+
+document.body.appendChild(s)
+
+setTimeout(()=>s.remove(),2000)
+
+},8000)
+
+/* corações */
+
+function criarCoracao(){
+
+let c=document.createElement("div")
+
+c.className="coracao"
+c.innerHTML="💜"
+
+c.style.left=Math.random()*100+"vw"
+c.style.fontSize=(Math.random()*20+10)+"px"
+
+document.body.appendChild(c)
+
+setTimeout(()=>c.remove(),6000)
+
+}
+
+setInterval(criarCoracao,900)
+
+</script>
+
+<!-- TELA INICIAL -->
+
+<div id="entrada">
+
+<h1>Seja bem-vinda<br>ao nosso mundo🤍</h1>
+
+<button onclick="abrirMenu()">Entrar</button>
+
+</div>
+
+<!-- MENU -->
+
+<div id="menu">
+
+<div class="grid">
+
+<div class="item" onclick="abrirPagina('momentos')">
+<span class="icone">📷</span>
+Momentos
+</div>
+
+<div class="item" onclick="abrirPagina('tempo')">
+<span class="icone">⏳</span>
+Tempo
+</div>
+
+<div class="item" onclick="abrirPagina('mensagem')">
+<span class="icone">💌</span>
+Mensagem
+</div>
+
+<div class="item" onclick="abrirPagina('musica')">
+<span class="icone">🎵</span>
+Musica
+</div>
+
+</div>
+
+</div>
+
+<!-- MOMENTOS -->
+
+<div id="momentos" class="pagina">
+
+<h1>Momentos🤍</h1>
+
+<div class="fotos">
+
+<div class="polaroid"><img src="20241220_142139.jpg.jpeg"></div>
+<div class="polaroid"><img src="IMG_9486-1.jpg.jpeg"></div>
+<div class="polaroid"><img src="IMG_9509.jpg.jpeg"></div>
+<div class="polaroid"><img src="IMG-20250608-WA0065.jpg.jpeg"></div>
+<div class="polaroid"><img src="IMG-20250612-WA0154.jpg.jpeg"></div>
+<div class="polaroid"><img src="IMG_7942.jpg.jpeg"></div>
+
+</div>
+
+<button class="voltar" onclick="voltar()">Voltar</button>
+
+</div>
+
+<!-- TEMPO -->
+
+<div id="tempo" class="pagina">
+
+<h1>Nosso Tempo🤍</h1>
+
+<div id="contador"></div>
+
+<button class="voltar" onclick="voltar()">Voltar</button>
+
+</div>
+
+<!-- MENSAGEM -->
+
+<div id="mensagem" class="pagina">
+
+<h1>Mensagem🤍</h1>
+
+<div class="texto" id="textoMensagem"></div>
+
+<button class="voltar" onclick="voltar()">Voltar</button>
+
+</div>
+
+<!-- MUSICA -->
+
+<div id="musica" class="pagina">
+
+<h1>Nossa Música🤍</h1>
+
+<div class="spotify">
+
+<iframe style="border-radius:12px"
+src="https://open.spotify.com/embed/track/3PlKQNlbL4767rND3HnqSI?utm_source=generator&theme=0"
+width="100%"
+height="152"
+frameborder="0"
+allowfullscreen
+allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"
+loading="lazy">
+</iframe>
+
+</div>
+
+<button class="voltar" onclick="voltar()">Voltar</button>
+
+</div>
+
+<script>
+
+/* menu */
+
+function abrirMenu(){
+document.getElementById("entrada").style.display="none"
+document.getElementById("menu").style.display="flex"
+}
+
+function abrirPagina(p){
+
+document.getElementById("menu").style.display="none"
+
+document.querySelectorAll(".pagina").forEach(pg=>{
+pg.style.display="none"
+})
+
+document.getElementById(p).style.display="block"
+
+}
+
+function voltar(){
+
+document.querySelectorAll(".pagina").forEach(pg=>{
+pg.style.display="none"
+})
+
+document.getElementById("menu").style.display="flex"
+
+}
+
+/* contador relacionamento */
+
+const inicio = new Date("2025-04-12")
+
+function atualizar(){
+
+const agora = new Date()
+
+let tempo = agora - inicio
+
+let dias = Math.floor(tempo/(1000*60*60*24))
+let horas = Math.floor((tempo/(1000*60*60))%24)
+let minutos = Math.floor((tempo/(1000*60))%60)
+let segundos = Math.floor((tempo/1000)%60)
+
+document.getElementById("contador").innerHTML =
+dias+" dias "+
+horas+" horas "+
+minutos+" minutos "+
+segundos+" segundos"
+
+}
+
+setInterval(atualizar,1000)
+
+/* mensagem digitando */
+
+const mensagem = `
+Desde o dia em que você entrou na minha vida,
+tudo ficou mais bonito.
+
+Cada momento ao seu lado virou uma lembrança
+especial que eu guardo com muito carinho.
+
+Este site é apenas uma pequena forma de mostrar
+o quanto você é importante para mim.
+
+Que nossa história continue sendo escrita
+com amor, risadas e muitos momentos juntos.
+
+🤍
+`
+
+let i = 0
+
+function digitar(){
+
+if(i < mensagem.length){
+
+document.getElementById("textoMensagem").innerHTML += mensagem.charAt(i)
+
+i++
+
+setTimeout(digitar,40)
+
+}
+
+}
+
+digitar()
+
+</script>
+
+</body>
+
+</html>
+
